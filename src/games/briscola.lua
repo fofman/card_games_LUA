@@ -1,0 +1,45 @@
+local Concord = require("libs.concord")
+local deckOriginal = require("src.data.decks.briscola")
+
+local BriscolaGame = {}
+
+local CARD_PROPERTIES = {
+	["ace"] = { points = 11, playingValue = 12 },
+	["three"] = { points = 10, playingValue = 11 },
+	["king"] = { points = 4, playingValue = 10 },
+	["knight"] = { points = 3, playingValue = 9 },
+	["jack"] = { points = 2, playingValue = 8 },
+	["seven"] = { points = 0, playingValue = 7 },
+	["six"] = { points = 0, playingValue = 6 },
+	["five"] = { points = 0, playingValue = 5 },
+	["four"] = { points = 0, playingValue = 4 },
+	["two"] = { points = 0, playingValue = 2 },
+}
+
+function BriscolaGame.createDeck(deckTemplate)
+	local deck = deckTemplate
+
+	for _, card in ipairs(deck) do
+		-- Assumo che la proprietà identificativa si chiami 'name'
+		local props = CARD_PROPERTIES[card.name]
+
+		if props then
+			card.points = props.points
+			card.playingValue = props.playingValue
+		else
+			-- Gestione di un eventuale errore nel deck base
+			card.points = 0
+			card.playingValue = 0
+			print("Warning: Card name not recognized - " .. tostring(card.name))
+		end
+	end
+
+	return deck
+end
+
+return {
+	name = "Briscola (2 giocatori)",
+	starting_hand_size = 3,
+	max_players = 2,
+	deck = BriscolaGame.createDeck(deckOriginal),
+}
