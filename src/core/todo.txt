@@ -1,0 +1,5 @@
+└── core/                # Engine orchestration
+    ├── game_loader.lua  # Reads game files and spawns initial entities
+    ├── turn_manager.lua # Handles turn order and priority
+    ├── event_bus.lua    # Global event pub/sub
+    └── state_stack.lua  # Manages game states (InGame, Paused, Menu)

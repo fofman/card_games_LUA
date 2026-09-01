@@ -1,4 +1,3 @@
-local Concord = require("libs.concord")
 local deckOriginal = require("src.data.decks.briscola")
 
 local BriscolaGame = {}
@@ -20,9 +19,9 @@ function BriscolaGame.createDeck(deckTemplate)
 	local deck = deckTemplate
 
 	for _, card in ipairs(deck) do
-		-- Assumo che la proprietà identificativa si chiami 'name'
+		-- identifico la cata tramite il nome
 		local props = CARD_PROPERTIES[card.name]
-
+		-- assegno i punti del giocoj
 		if props then
 			card.points = props.points
 			card.playingValue = props.playingValue
@@ -42,4 +41,11 @@ return {
 	starting_hand_size = 3,
 	max_players = 2,
 	deck = BriscolaGame.createDeck(deckOriginal),
+	transform2D = {
+		position = { x = 100, y = 100 },
+		pivot = { x = 0, y = 0 },
+		rotation = 0,
+		scale = { x = 1, y = 1 }
+	},
+	default_card_state = {face = "faceDown", isPlayable = false} -- Stato iniziale di tutte le carte nel mazzo
 }
