@@ -47,5 +47,27 @@ return {
 		rotation = 0,
 		scale = { x = 1, y = 1 }
 	},
-	default_card_state = {face = "faceDown", isPlayable = false} -- Stato iniziale di tutte le carte nel mazzo
+	singleton_gamestate = {
+		briscolaSuit = nil, -- seme della briscola
+		briscolaCard = nil, -- carta della briscola
+		currentPlayerIndex = 1, -- indice del giocatore corrente
+		players = {
+			{
+				id = 1,
+				name = "Player 1",
+				score = 0,
+				hand = {},
+				cardsPlayed = {}
+			},
+			{
+				id = 2,
+				name = "Player 2",
+				score = 0,
+				hand = {},
+				cardsPlayed = {}
+			}
+		},
+		gamePhase = "deal", -- fase del gioco: "deal", "play", "end"
+	},
+	--default_card_state = {face = "faceDown", isPlayable = false} -- Stato iniziale di tutte le carte nel mazzo
 }

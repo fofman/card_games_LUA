@@ -3,7 +3,7 @@ local Concord = require("libs.concord")
 Concord.component("logicLocation", function(c, zoneId, ownerId, stackIndex)
 	c.zoneId = zoneId -- Es: "deck", "hand", "played"
 	c.ownerId = ownerId -- ID del giocatore
-	c.stackIndex = stackIndex or 1 --altezza della carta nella pila, se ci sono più carte nello stesso luogo
+	c.stackIndex = stackIndex or -1 --altezza della carta nella pila, se ci sono più carte nello stesso luogo
 end)
 
 -- logicLocation.zoneId — funziona, ma essendo una stringa dovrai costruire un indice (es. world:query filtrato, o una tabella zoneId -> entità contenitore) 

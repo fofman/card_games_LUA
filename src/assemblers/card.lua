@@ -1,5 +1,3 @@
-local Concord = require("libs.concord")
-
 local function card(e, cardData, transform2D, logicLocation)
     transform2D = transform2D or {}
     logicLocation = logicLocation or {}

@@ -13,7 +13,7 @@ function love.run()
     local world = Concord.world()
 
     -- 3. Crea le entità-carta usando l'assembler
-    local deck = {}
+    local deck = Concord.entity(world):assemble(deckAssembler, briscolaRuleset.transform2D)
     local deckTransform = briscolaRuleset.transform2D
 
     for i, cardData in ipairs(briscolaRuleset.deck) do
